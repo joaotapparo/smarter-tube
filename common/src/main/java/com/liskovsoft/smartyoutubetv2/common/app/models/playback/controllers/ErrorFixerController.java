@@ -86,6 +86,12 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
             //mVideoLoaderController.restartEngine();
 
             // SABR may hang if the server issues a high backoffTime
+            // SmarterTube: it also hangs when YouTube stops accepting the PoToken (ATTESTATION_PENDING with a
+            // backoff, over and over). Reloading alone reused the same token (it's cached for hours), so the video
+            // kept stalling until the app was restarted. switchNextClient() drops the cached format info and first
+            // resets the PoToken (at most once a minute; after that it tries the next client), so the reload asks
+            // YouTube with a fresh one.
+            YouTubeServiceManager.instance().switchNextClient();
             mVideoLoaderController.reloadVideo();
         }
     }
