@@ -179,6 +179,11 @@ public class ViewUtil {
     }
 
     public static void enableTransparentDialog(Context context, View rootView) {
+        // SmarterTube: Glass draws its own see-through panel (GlassTheme.styleMenuPanel)
+        if (GlassTheme.isOn(context)) {
+            return;
+        }
+
         if (context == null || rootView == null || VERSION.SDK_INT <= 19) {
             return;
         }

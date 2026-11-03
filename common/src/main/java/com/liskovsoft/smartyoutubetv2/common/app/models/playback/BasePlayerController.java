@@ -41,7 +41,9 @@ public abstract class BasePlayerController implements PlayerEventListener {
     private Context mContext;
     private final Runnable mFitVideoStart = () -> {
         AppDialogPresenter settingsPresenter = getAppDialogPresenter();
-        if (getPlayer() == null || settingsPresenter.isOverlay() || getPlayerTweaksData().isDontResizeVideoToFitDialogEnabled()) {
+        // Glass: the menus are a compact panel over the video, so the video keeps its size and the controls stay
+        if (getPlayer() == null || settingsPresenter.isOverlay() || getPlayerTweaksData().isDontResizeVideoToFitDialogEnabled()
+                || getMainUIData().isGlassColorScheme()) {
             return;
         }
         FormatItem videoFormat = getPlayer().getVideoFormat();

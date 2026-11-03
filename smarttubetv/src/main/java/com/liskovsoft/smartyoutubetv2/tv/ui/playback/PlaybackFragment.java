@@ -206,6 +206,7 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
     @Override
     public void onStart() {
         super.onStart();
+        GlassTheme.setPlayerVisible(true);
 
         // Fix controls pop-up on Activity start/resume.
         // Should be called on earlier stage.
@@ -222,6 +223,7 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
     @Override
     public void onStop() {
         super.onStop();
+        GlassTheme.setPlayerVisible(false);
 
         if (Util.SDK_INT > 23) {
             maybeReleasePlayer();

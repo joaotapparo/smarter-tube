@@ -15,5 +15,6 @@
     <color name="glass_text_tertiary">#8CFFFFFF</color>
     <color name="glass_progress_buffered">#73FFFFFF</color>
     <color name="glass_progress_track">#40FFFFFF</color>
+    <color name="glass_orb">#40FFFFFF</color>
     <color name="glass_icon_on_white">#1C1F26</color>
 </resources>

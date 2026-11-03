@@ -12,6 +12,14 @@
     <attr name="cardSelectedTextColor" format="reference"/>
     <attr name="headerItemBackground" format="reference"/>
     <attr name="headerItemPadding" format="dimension"/>
+    <attr name="glassPanelBackground" format="reference|color"/>
+    <attr name="glassPanelMargin" format="dimension"/>
+    <attr name="glassPanelHeaderBackground" format="reference|color"/>
+    <attr name="glassPanelTitleSize" format="dimension"/>
+    <attr name="glassPanelTitleColor" format="reference|color"/>
+    <attr name="glassPanelTitleAllCaps" format="boolean"/>
+    <attr name="glassPrefTitleColor" format="reference|color"/>
+    <attr name="glassPrefSummaryColor" format="reference|color"/>
 
     <!-- Increase spacing between items in GridView -->
     <style name="GridViewStyle" parent="Widget.Leanback.GridItems.VerticalGridView">
@@ -31,6 +39,15 @@
 
     <!-- Color scheme: Teal (Default) -->
     <style name="App.Theme.Leanback.Player" parent="Theme.Leanback">
+        <!-- The menus' panel (Glass makes it float, see App.Theme.Glass.Preferences) -->
+        <item name="glassPanelBackground">@color/lb_preference_decor_list_background</item>
+        <item name="glassPanelMargin">0dp</item>
+        <item name="glassPanelHeaderBackground">?attr/defaultBrandColor</item>
+        <item name="glassPanelTitleSize">@dimen/lb_preference_decor_title_text_size</item>
+        <item name="glassPanelTitleColor">?android:attr/textColorPrimary</item>
+        <item name="glassPanelTitleAllCaps">false</item>
+        <item name="glassPrefTitleColor">@color/lb_preference_item_primary_text_color</item>
+        <item name="glassPrefSummaryColor">@color/lb_preference_item_secondary_text_color</item>
         <!-- <item name="android:windowBackground">@null</item> -->
         <!-- NOTE: don't use transparency because the BackgroundManager won't work (BackgroundManager:778) -->
         <item name="android:windowBackground">@android:color/black</item>
@@ -53,6 +70,15 @@
         <item name="android:windowContentOverlay">@null</item>
     </style>
     <style name="App.Theme.Leanback.Browse" parent="Theme.Leanback.Browse">
+        <!-- The menus' panel (Glass makes it float, see App.Theme.Glass.Preferences) -->
+        <item name="glassPanelBackground">@color/lb_preference_decor_list_background</item>
+        <item name="glassPanelMargin">0dp</item>
+        <item name="glassPanelHeaderBackground">?attr/defaultBrandColor</item>
+        <item name="glassPanelTitleSize">@dimen/lb_preference_decor_title_text_size</item>
+        <item name="glassPanelTitleColor">?android:attr/textColorPrimary</item>
+        <item name="glassPanelTitleAllCaps">false</item>
+        <item name="glassPrefTitleColor">@color/lb_preference_item_primary_text_color</item>
+        <item name="glassPrefSummaryColor">@color/lb_preference_item_secondary_text_color</item>
         <item name="android:windowBackground">@color/shelf_background_dark</item>
         <item name="brandColor">@color/fastlane_background_dark</item>
         <item name="brandAccentColor">@color/fastlane_background</item>
@@ -79,6 +105,15 @@
         <item name="android:windowContentOverlay">@null</item>
     </style>
     <style name="App.Theme.Leanback.GuidedStep" parent="Theme.Leanback.GuidedStep">
+        <!-- The menus' panel (Glass makes it float, see App.Theme.Glass.Preferences) -->
+        <item name="glassPanelBackground">@color/lb_preference_decor_list_background</item>
+        <item name="glassPanelMargin">0dp</item>
+        <item name="glassPanelHeaderBackground">?attr/defaultBrandColor</item>
+        <item name="glassPanelTitleSize">@dimen/lb_preference_decor_title_text_size</item>
+        <item name="glassPanelTitleColor">?android:attr/textColorPrimary</item>
+        <item name="glassPanelTitleAllCaps">false</item>
+        <item name="glassPrefTitleColor">@color/lb_preference_item_primary_text_color</item>
+        <item name="glassPrefSummaryColor">@color/lb_preference_item_secondary_text_color</item>
         <item name="android:windowBackground">@color/shelf_background_dark</item>
         <item name="shelfBackground">@color/shelf_background_dark</item>
         <!-- Disable activity transition animations -->
@@ -90,6 +125,15 @@
     </style>
     <!-- AppDialogFragment style -->
     <style name="App.Theme.Leanback.Preferences.Base" parent="Theme.Leanback">
+        <!-- The menus' panel (Glass makes it float, see App.Theme.Glass.Preferences) -->
+        <item name="glassPanelBackground">@color/lb_preference_decor_list_background</item>
+        <item name="glassPanelMargin">0dp</item>
+        <item name="glassPanelHeaderBackground">?attr/defaultBrandColor</item>
+        <item name="glassPanelTitleSize">@dimen/lb_preference_decor_title_text_size</item>
+        <item name="glassPanelTitleColor">?android:attr/textColorPrimary</item>
+        <item name="glassPanelTitleAllCaps">false</item>
+        <item name="glassPrefTitleColor">@color/lb_preference_item_primary_text_color</item>
+        <item name="glassPrefSummaryColor">@color/lb_preference_item_secondary_text_color</item>
         <item name="preferenceTheme">@style/PreferenceThemeOverlay.v14.Leanback</item>
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
@@ -280,26 +324,41 @@
         <item name="android:windowBackground">@drawable/glass_background</item>
         <item name="shelfBackground">@drawable/glass_background</item>
         <item name="brandColor">@color/glass_sidebar</item>
-        <item name="brandAccentColor">@color/glass_accent</item>
+        <!-- The search and account orbs: translucent glass instead of solid blue -->
+        <item name="brandAccentColor">@color/glass_orb</item>
         <item name="cardDefaultBackground">@color/glass_card</item>
         <item name="cardSelectedBackground">@color/glass_card</item>
         <item name="cardSelectedTextColor">@color/glass_text</item>
+        <!-- No logo beside the clock -->
+        <item name="appLogo">@null</item>
         <item name="headerItemBackground">@drawable/glass_header_item</item>
         <item name="headerItemPadding">10dp</item>
         <item name="android:colorAccent" tools:targetApi="21">@color/glass_accent</item>
     </style>
     <style name="App.Theme.Glass.Preferences" parent="App.Theme.Leanback.Preferences">
+        <item name="isGlassTheme">true</item>
         <item name="android:colorAccent" tools:targetApi="21">@color/glass_accent</item>
         <item name="android:colorPrimary" tools:targetApi="21">@color/glass_accent_dark</item>
+        <!-- A floating, rounded, translucent panel with a quiet header and white pills (tvOS) -->
+        <item name="glassPanelBackground">@drawable/glass_panel</item>
+        <item name="glassPanelMargin">28dp</item>
+        <item name="glassPanelHeaderBackground">@null</item>
+        <item name="glassPanelTitleSize">15sp</item>
+        <item name="glassPanelTitleColor">@color/glass_text_tertiary</item>
+        <item name="glassPanelTitleAllCaps">true</item>
+        <item name="glassPrefTitleColor">@color/glass_pref_text</item>
+        <item name="glassPrefSummaryColor">@color/glass_pref_summary</item>
+        <item name="android:selectableItemBackground">@drawable/glass_pref_item</item>
     </style>
     <!-- Glass player text: medium weight, white title, softer details -->
     <style name="Glass.PlayerTitle" parent="Widget.Leanback.DetailsDescriptionTitleStyle">
         <item name="android:textAppearance">@style/Glass.PlayerTitle.Text</item>
     </style>
     <style name="Glass.PlayerTitle.Text" parent="TextAppearance.Leanback.DetailsDescriptionTitle">
-        <item name="android:textSize">22sp</item>
+        <item name="android:textSize">28sp</item>
         <item name="android:textColor">@color/glass_text</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
     </style>
     <style name="Glass.PlayerSubtitle" parent="Widget.Leanback.DetailsDescriptionSubtitleStyle">
         <item name="android:textAppearance">@style/Glass.PlayerSubtitle.Text</item>

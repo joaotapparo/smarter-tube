@@ -1,6 +1,8 @@
 package com.liskovsoft.smartyoutubetv2.tv.ui.dialogs;
 
 import android.app.Fragment;
+import com.liskovsoft.smartyoutubetv2.tv.util.GlassTheme;
+import android.os.Build.VERSION;
 import android.app.FragmentTransaction;
 import android.content.Context;
 import android.os.Bundle;
@@ -52,6 +54,19 @@ public class AppDialogFragment extends LeanbackSettingsFragment implements AppDi
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Glass: every menu panel (main_frame) becomes a piece of Liquid Glass
+        if (VERSION.SDK_INT >= 26 && GlassTheme.isOn(getActivity())) {
+            getChildFragmentManager().registerFragmentLifecycleCallbacks(new android.app.FragmentManager.FragmentLifecycleCallbacks() {
+                @Override
+                public void onFragmentViewCreated(android.app.FragmentManager fm, Fragment f, View v, Bundle state) {
+                    View frame = v.findViewById(R.id.main_frame);
+                    if (frame != null) {
+                        GlassTheme.styleMenuPanel(frame);
+                    }
+                }
+            }, true);
+        }
 
         mPresenter = AppDialogPresenter.instance(getActivity());
         mPresenter.setView(this);

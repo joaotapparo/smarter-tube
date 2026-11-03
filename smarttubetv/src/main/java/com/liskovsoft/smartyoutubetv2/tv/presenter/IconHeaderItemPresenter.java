@@ -16,6 +16,7 @@ import androidx.leanback.widget.PageRow;
 import androidx.leanback.widget.Presenter;
 import androidx.leanback.widget.RowHeaderPresenter;
 import com.bumptech.glide.Glide;
+import com.liskovsoft.smartyoutubetv2.tv.util.GlassTheme;
 import com.bumptech.glide.load.DataSource;
 import com.bumptech.glide.load.engine.GlideException;
 import com.bumptech.glide.request.RequestListener;
@@ -45,6 +46,9 @@ public class IconHeaderItemPresenter extends RowHeaderPresenter {
         mDefaultIcon = new ColorDrawable(ContextCompat.getColor(viewGroup.getContext(), R.color.lb_grey));
 
         View view = inflater.inflate(R.layout.icon_header_item, null);
+        if (GlassTheme.isOn(viewGroup.getContext())) {
+            view.setBackground(GlassTheme.liquidPill(viewGroup.getContext()));
+        }
         view.setAlpha(mUnselectedAlpha); // Initialize icons to be at half-opacity.
 
         return new ViewHolder(view);

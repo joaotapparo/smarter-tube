@@ -86,6 +86,30 @@
                       android:focusable="true"
                       android:layout_height="1dp"/>
 
+        <!-- The main buttons, on the right just above the bar (tvOS); the focused one's name beside them -->
+        <LinearLayout android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginBottom="2dp"
+                      android:layoutDirection="ltr"
+                      android:gravity="end|center_vertical"
+                      android:orientation="horizontal"
+                      tools:ignore="RtlHardcoded" >
+            <TextView
+                android:id="@+id/glass_focused_label"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:gravity="end"
+                android:singleLine="true"
+                android:ellipsize="end"
+                style="?attr/playbackControlsTimeStyle" />
+            <FrameLayout
+                android:id="@+id/controls_dock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
         <com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.misc.SeekBar
             android:id="@+id/playback_progress"
             android:layout_width="match_parent"
@@ -93,12 +117,12 @@
             android:focusable="true"
             android:focusableInTouchMode="true" />
 
-        <!-- Under the bar: elapsed / total on the left, remaining on the right, then format and clock -->
-        <RelativeLayout android:layout_width="match_parent"
+        <!-- Under the bar: the current time follows the playhead (GlassTheme.followPlayhead), the remaining
+             time ("-12:34") on the right, the format and clock faint in the middle -->
+        <RelativeLayout android:id="@+id/glass_times"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layoutDirection="ltr"
-                        android:paddingStart="4dp"
-                        android:paddingEnd="4dp"
                         tools:ignore="RtlHardcoded" >
 
             <LinearLayout android:id="@+id/current_time_wrapper"
@@ -116,14 +140,14 @@
                     android:id="@+id/separate_time"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:visibility="gone"
                     android:text="@string/lb_playback_time_separator"
-                    android:layout_marginStart="6dp"
                     style="?attr/playbackControlsTimeStyle" />
                 <TextView
                     android:id="@+id/total_time"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
+                    android:visibility="gone"
                     style="?attr/playbackControlsTimeStyle" />
             </LinearLayout>
 
@@ -143,9 +167,10 @@
             <LinearLayout android:id="@+id/additional_info"
                           android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
-                          android:layout_centerHorizontal="true"
+                          android:layout_below="@id/current_time_wrapper"
+                          android:layout_alignParentEnd="true"
                           android:orientation="horizontal"
-                          android:alpha="0.7"
+                          android:alpha="0.5"
                           android:focusable="false" >
                 <TextView
                     android:id="@+id/quality_info"
@@ -161,34 +186,10 @@
             </LinearLayout>
         </RelativeLayout>
 
-        <!-- The main buttons (play, previous, next…) -->
+        <!-- The other buttons, a quiet row at the bottom left (where tvOS has Info and Chapters) -->
         <LinearLayout android:layout_width="match_parent"
                       android:layout_height="wrap_content"
-                      android:layout_marginTop="14dp"
-                      android:layoutDirection="ltr"
-                      android:orientation="horizontal"
-                      tools:ignore="RtlHardcoded" >
-            <FrameLayout
-                android:id="@+id/controls_dock"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-            <!-- The focused button's name (instead of a tooltip over the next row) -->
-            <TextView
-                android:id="@+id/glass_focused_label"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:gravity="end"
-                android:singleLine="true"
-                android:ellipsize="end"
-                style="?attr/playbackControlsTimeStyle" />
-        </LinearLayout>
-
-        <!-- The others (quality, likes, subtitles…), smaller -->
-        <LinearLayout android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:layout_marginTop="2dp"
+                      android:layout_marginTop="4dp"
                       android:layoutDirection="ltr"
                       android:orientation="horizontal"
                       tools:ignore="RtlHardcoded" >

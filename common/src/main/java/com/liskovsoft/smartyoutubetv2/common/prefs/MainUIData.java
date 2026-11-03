@@ -211,6 +211,11 @@ public class MainUIData extends DataChangeBase implements ProfileChangeListener 
         return mColorSchemes.get(mColorSchemeIndex);
     }
 
+    /** SmarterTube: the Glass scheme is on (its menus float compact over the video). */
+    public boolean isGlassColorScheme() {
+        return mColorSchemeIndex == COLOR_SCHEME_GLASS;
+    }
+
     public void setColorScheme(ColorScheme scheme) {
         mColorSchemeIndex = mColorSchemes.indexOf(scheme);
         persistState();

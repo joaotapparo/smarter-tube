@@ -6,4 +6,5 @@
     <dimen name="glass_player_bar_active_height">9dp</dimen>
     <dimen name="glass_player_scrim_top">160dp</dimen>
     <item type="id" name="glass_focus_listener" />
+    <item type="id" name="action_glass_more" />
 </resources>

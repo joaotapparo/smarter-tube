@@ -105,6 +105,8 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
         final TextView mThumbsBarTitle;
         final ViewGroup mThumbsBarWrapper;
         final String mRemainingTimeFormat;
+        final boolean mIsGlass;
+        View mCurrentTimeWrapper;
         final String mEndingTimeFormat;
         long mTotalTimeInMs = Long.MIN_VALUE;
         long mCurrentTimeInMs = Long.MIN_VALUE;
@@ -443,7 +445,10 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
             mDateTime = (TextView) rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.date_time);
             mEndingTime = (TextView) rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.ending_time);
             mEndingTimeFormat = rootView.getContext().getString(com.liskovsoft.smartyoutubetv2.tv.R.string.player_ending_time);
-            mRemainingTimeFormat = rootView.getContext().getString(com.liskovsoft.smartyoutubetv2.tv.R.string.player_remaining_time);
+            mIsGlass = GlassTheme.isOn(rootView.getContext());
+            // Glass: "-12:34" under the end of the bar, as on tvOS
+            mRemainingTimeFormat = mIsGlass ? "-%s" : rootView.getContext().getString(com.liskovsoft.smartyoutubetv2.tv.R.string.player_remaining_time);
+            mCurrentTimeWrapper = rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.current_time_wrapper);
             mAdditionalInfo = (ViewGroup) rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.additional_info);
             mTimeInfo = (ViewGroup) rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.time_info);
             mTopEdge = (ViewGroup) rootView.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.top_edge);
@@ -731,6 +736,10 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
             if (mCurrentTime != null) {
                 formatTime(currentTimeMs, mTempBuilder);
                 mCurrentTime.setText(mTempBuilder.toString());
+                if (mIsGlass && mTotalTimeInMs > 0) {
+                    GlassTheme.followPlayhead(mCurrentTimeWrapper, mProgressBar, mEndingTime,
+                            (float) ((double) currentTimeMs / mTotalTimeInMs));
+                }
             }
         }
 
@@ -1064,6 +1073,11 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
             vh.mProgressBar.setTrackColor(ContextCompat.getColor(context, com.liskovsoft.smartyoutubetv2.tv.R.color.glass_progress_track));
             vh.mProgressBar.setBarHeight(context.getResources().getDimensionPixelSize(com.liskovsoft.smartyoutubetv2.tv.R.dimen.glass_player_bar_height));
             vh.mProgressBar.setActiveBarHeight(context.getResources().getDimensionPixelSize(com.liskovsoft.smartyoutubetv2.tv.R.dimen.glass_player_bar_active_height));
+            GlassTheme.setPlayerInfo(vh.view.findViewById(com.liskovsoft.smartyoutubetv2.tv.R.id.controls_card));
+            // The buttons sit together in one capsule of Liquid Glass
+            vh.mControlsDock.setBackground(GlassTheme.liquidCapsule(context));
+            int pad = Math.round(6 * context.getResources().getDisplayMetrics().density);
+            vh.mControlsDock.setPadding(pad * 2, pad, pad * 2, pad);
         }
         vh.mControlsDock.addView(vh.mControlsVh.view);
 

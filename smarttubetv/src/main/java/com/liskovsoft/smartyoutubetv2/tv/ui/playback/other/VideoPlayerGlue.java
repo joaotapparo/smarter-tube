@@ -1,5 +1,13 @@
 package com.liskovsoft.smartyoutubetv2.tv.ui.playback.other;
 
+import android.os.Handler;
+import android.os.Looper;
+import java.util.ArrayList;
+import java.util.List;
+import com.liskovsoft.smartyoutubetv2.common.app.presenters.AppDialogPresenter;
+import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.UiOptionItem;
+import com.liskovsoft.smartyoutubetv2.tv.util.GlassTheme;
+
 import android.content.Context;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
@@ -88,6 +96,10 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
     private final PlayerTweaksData mPlayerTweaksData;
     private final GeneralData mGeneralData;
     private int mPreviousAction = KeyEvent.ACTION_UP;
+    // Glass: only the basics on screen; the gear opens the rest (see onCreateGlassActions)
+    private final boolean mIsGlass;
+    private final Action mGlassMoreAction;
+    private final List<Action> mGlassMore = new ArrayList<>();
 
     public VideoPlayerGlue(
             Context context,
@@ -99,6 +111,9 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
         mGeneralData = GeneralData.instance(getContext());
 
         mActionListener = actionListener;
+        mIsGlass = GlassTheme.isOn(context);
+        mGlassMoreAction = new Action(R.id.action_glass_more, context.getString(R.string.header_settings), null,
+                ContextCompat.getDrawable(context, R.drawable.ic_glass_gear));
 
         mSkipPreviousAction = new PlaybackControlsRow.SkipPreviousAction(context);
         mSkipNextAction = new PlaybackControlsRow.SkipNextAction(context);
@@ -142,9 +157,18 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
         // Will display as follows:
         // play/pause, previous, rewind, fast forward, next
         //   > /||      |<        <<        >>         >|
+        if (mIsGlass) {
+            onCreateGlassActions(adapter);
+            return;
+        }
         if (mPlayerTweaksData.isPlayerButtonEnabled(PlayerTweaksData.PLAYER_BUTTON_PLAY_PAUSE)) {
             super.onCreatePrimaryActions(adapter);
         }
+        addPrimaryActions(adapter);
+    }
+
+    /** The primary buttons after play/pause, as the settings enable them. */
+    private void addPrimaryActions(ArrayObjectAdapter adapter) {
 
         if (mPlayerTweaksData.isPlayerButtonEnabled(PlayerTweaksData.PLAYER_BUTTON_PREVIOUS)) {
             adapter.add(mSkipPreviousAction);
@@ -200,6 +224,63 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
         // Does nothing
         super.onCreateSecondaryActions(adapter);
 
+        if (mIsGlass) {
+            return; // all on the primary row or behind the gear (onCreateGlassActions)
+        }
+        addSecondaryActions(adapter);
+    }
+
+    /**
+     * Glass (tvOS style): on screen only play/pause, like, dislike, subscribe, subtitles and the gear; every other enabled
+     * button is an item of the gear's menu, which clicks it the same way (onActionClicked).
+     */
+    private void onCreateGlassActions(ArrayObjectAdapter adapter) {
+        if (mPlayerTweaksData.isPlayerButtonEnabled(PlayerTweaksData.PLAYER_BUTTON_PLAY_PAUSE)) {
+            super.onCreatePrimaryActions(adapter);
+        }
+        ArrayObjectAdapter all = new ArrayObjectAdapter();
+        addPrimaryActions(all);
+        addSecondaryActions(all);
+        int[] basics = {R.id.action_thumbs_up, R.id.action_thumbs_down, R.id.action_subscribe, R.id.lb_control_closed_captioning};
+        mGlassMore.clear();
+        for (int i = 0; i < all.size(); i++) {
+            mGlassMore.add((Action) all.get(i));
+        }
+        for (int id : basics) {
+            Action basic = mActions.get(id);
+            // Subscribe is always there, even where the settings leave its button off
+            if (basic != null && (mGlassMore.remove(basic) || id == R.id.action_subscribe)) {
+                adapter.add(basic);
+            }
+        }
+        if (!mGlassMore.isEmpty()) {
+            adapter.add(mGlassMoreAction);
+        }
+    }
+
+    /** The gear's menu: the other buttons by name, in their usual order. */
+    private void showGlassMore() {
+        AppDialogPresenter dialog = AppDialogPresenter.instance(getContext());
+        for (Action action : mGlassMore) {
+            // Previous / next carry the other video's title as their label: a plain name reads better in a menu
+            CharSequence label = action == mSkipPreviousAction ? getContext().getString(androidx.leanback.R.string.lb_playback_controls_skip_previous)
+                    : action == mSkipNextAction ? getContext().getString(androidx.leanback.R.string.lb_playback_controls_skip_next)
+                    : action.getLabel1() != null ? action.getLabel1() : action.getLabel2();
+            if (label == null || label.length() == 0) {
+                continue;
+            }
+            dialog.appendSingleButton(UiOptionItem.from(label.toString(), option -> {
+                dialog.closeDialog();
+                // After the menu has gone, so a button that opens its own menu opens it cleanly
+                new Handler(Looper.getMainLooper()).postDelayed(() -> onActionClicked(action), 150);
+            }));
+        }
+        dialog.showDialog(getContext().getString(R.string.header_settings));
+    }
+
+    /** The secondary buttons, as the settings enable them. */
+    private void addSecondaryActions(ArrayObjectAdapter adapter) {
+
         // MAX: 7 items. But with custom modification it supports more.
         // Origin: {@link androidx.leanback.widget.ControlBarPresenter#MAX_CONTROLS}
         // Custom mod: {@link com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.ControlBarPresenter#MAX_CONTROLS}
@@ -250,6 +331,10 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
 
     @Override
     public void onActionClicked(Action action) {
+        if (action == mGlassMoreAction) {
+            showGlassMore();
+            return;
+        }
         if (!dispatchAction(action)) {
             // Super class handles play/pause and delegates to abstract methods next()/previous().
             super.onActionClicked(action);
@@ -511,6 +596,16 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
             if (action == null) {
                 action = controlsRow.getActionForKeyCode(controlsRow.getSecondaryActionsAdapter(),
                         keyCode);
+            }
+        }
+
+        // Glass: the buttons behind the gear still answer their keys (next, previous…)
+        if (action == null) {
+            for (Action more : mGlassMore) {
+                if (more.respondsToKeyCode(keyCode)) {
+                    action = more;
+                    break;
+                }
             }
         }
 
