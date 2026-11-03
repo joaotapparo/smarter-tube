@@ -74,4 +74,4 @@ hs_err_pid*.log
 
 # Fork: local signing key, never commit
 keystore.properties
-smarttube-fork.keystore
+smartertube.keystore
