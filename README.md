@@ -1,3 +1,5 @@
+<p align="center"><img src="images/smartertube_banner.jpg" alt="SmarterTube" width="720"></p>
+
 # SmarterTube
 
 SmarterTube is a fork of [SmartTube](https://github.com/yuliskov/SmartTube) by
@@ -19,6 +21,10 @@ The original README, with the features, codecs and FAQ, is kept in [SMARTTUBE-RE
 - **A verified build.** The Gradle wrapper and its distribution are checked against Gradle's checksums, and every
   dependency against `gradle/verification-metadata.xml`.
 - Package ID `app.smartertube`, so it installs next to SmartTube instead of over it.
+- **The Glass look** (the default color scheme, Apple TV style): the focused video's thumbnail, blurred, as the
+  background; rounded cards that lift when focused; a translucent side menu with glass pills; and a cleaner player
+  (the bar above the buttons, a gradient only at the bottom, white focus circles, the focused button's name beside
+  them). The other schemes are still in *Settings → Interface*.
 
 Lost on the way: backup to Google Drive (it needed upstream's OAuth client). Local backup still works.
 

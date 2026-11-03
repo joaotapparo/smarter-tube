@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SmarterTube: the Glass color scheme (Apple TV style, after Free My TV's home screen). -->
+<resources>
+    <color name="glass_background_top">#1C2230</color>
+    <color name="glass_background_bottom">#05060A</color>
+    <!-- The side menu: translucent, so the blurred background shows through. -->
+    <color name="glass_sidebar">#59000000</color>
+    <color name="glass_accent">#0A84FF</color>
+    <color name="glass_accent_dark">#0060DF</color>
+    <color name="glass_card">#00000000</color>
+    <color name="glass_text">#FFFFFF</color>
+    <color name="glass_pill_fill">#2EFFFFFF</color>
+    <color name="glass_pill_rim">#4DFFFFFF</color>
+    <color name="glass_text_secondary">#C7FFFFFF</color>
+    <color name="glass_text_tertiary">#8CFFFFFF</color>
+    <color name="glass_progress_buffered">#73FFFFFF</color>
+    <color name="glass_progress_track">#40FFFFFF</color>
+    <color name="glass_icon_on_white">#1C1F26</color>
+</resources>

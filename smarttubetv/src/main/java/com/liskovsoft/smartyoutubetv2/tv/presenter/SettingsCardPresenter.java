@@ -1,5 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.tv.presenter;
 
+import com.liskovsoft.smartyoutubetv2.tv.util.GlassTheme;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Build.VERSION;
@@ -33,7 +35,7 @@ public class SettingsCardPresenter extends Presenter {
         mSelectedBackgroundColor =
                 ContextCompat.getColor(context, R.color.card_selected_background_white);
         mSelectedTextColor =
-                ContextCompat.getColor(context, R.color.card_selected_text_grey);
+                GlassTheme.selectedTextColor(context);
 
         @SuppressLint("InflateParams")
         View container = LayoutInflater.from(context).inflate(R.layout.settings_card, null);

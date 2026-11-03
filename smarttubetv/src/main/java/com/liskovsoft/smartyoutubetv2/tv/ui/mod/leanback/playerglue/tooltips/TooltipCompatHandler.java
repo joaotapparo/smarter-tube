@@ -16,6 +16,8 @@
 
 package com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tooltips;
 
+import com.liskovsoft.smartyoutubetv2.tv.util.GlassTheme;
+
 import android.content.Context;
 import android.text.TextUtils;
 import android.util.Log;
@@ -109,7 +111,7 @@ public class TooltipCompatHandler implements View.OnLongClickListener, View.OnHo
         // Invisible controls bar can react on mouse pointer
         //view.setOnHoverListener(null);
 
-        view.setOnFocusChangeListener(null);
+        view.setOnFocusChangeListener(GlassTheme.focusListener(view)); // SmarterTube: keep the Glass effect
 
         if (!TextUtils.isEmpty(tooltipText)) {
             TooltipCompatHandler handler = new TooltipCompatHandler(view, tooltipText);
@@ -172,6 +174,10 @@ public class TooltipCompatHandler implements View.OnLongClickListener, View.OnHo
 
     @Override
     public void onFocusChange(View v, boolean hasFocus) {
+        View.OnFocusChangeListener glass = GlassTheme.focusListener(v);
+        if (glass != null) {
+            glass.onFocusChange(v, hasFocus);
+        }
         if (hasFocus) {
             // Wait till probable animation complete (button is moving)
             setPendingHandler(this);

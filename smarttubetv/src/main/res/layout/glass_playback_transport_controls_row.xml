@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SmarterTube, Glass theme: the player's controls in the Apple TV style. Same ids as
+     lb_playback_transport_controls_row.xml (PlaybackTransportRowPresenter picks one of the two), another order:
+     title, then the progress bar with the times under it, then the buttons. A gradient darkens only the bottom.
+     PlaybackTransportRowView moves focus up and down in the order of its children. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/glass_player_scrim"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:paddingTop="@dimen/glass_player_scrim_top"
+    android:paddingBottom="@dimen/lb_playback_transport_control_row_padding_bottom" >
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" >
+        <LinearLayout
+            android:id="@+id/controls_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:clipToPadding="false"
+            android:paddingStart="?attr/browsePaddingStart"
+            android:paddingEnd="?attr/browsePaddingEnd"
+            android:layout_marginBottom="12dp"
+            android:orientation="horizontal" >
+
+            <ImageView
+                android:id="@+id/image"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/lb_playback_transport_image_height"
+                android:layout_gravity="top"
+                android:adjustViewBounds="true"
+                android:layout_marginEnd="@dimen/lb_playback_transport_image_margin_end"
+                android:scaleType="fitStart" />
+
+            <FrameLayout
+                android:id="@+id/description_dock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top"
+                android:clipToPadding="false"
+                android:gravity="bottom" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/thumbs_row_wrapper"
+            android:visibility="invisible"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="vertical"
+            android:layout_marginBottom="@dimen/lb_playback_transport_thumbs_bottom_margin" >
+            <com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.seekpreview.ThumbsBar
+                android:id="@+id/thumbs_row"
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:id="@+id/thumbs_row_title"
+                android:visibility="gone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                style="?attr/playbackControlsTimeStyle" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks.PlaybackTransportRowView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/transport_row"
+        android:orientation="vertical"
+        android:paddingStart="?attr/browsePaddingStart"
+        android:paddingEnd="?attr/browsePaddingEnd"
+        android:clipChildren="false"
+        android:clipToPadding="false" >
+
+        <!-- MOD: hide player controls on UP button -->
+        <LinearLayout android:id="@+id/top_edge"
+                      android:orientation="horizontal"
+                      android:layout_width="match_parent"
+                      android:focusable="true"
+                      android:layout_height="1dp"/>
+
+        <com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.misc.SeekBar
+            android:id="@+id/playback_progress"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/lb_playback_transport_progressbar_height"
+            android:focusable="true"
+            android:focusableInTouchMode="true" />
+
+        <!-- Under the bar: elapsed / total on the left, remaining on the right, then format and clock -->
+        <RelativeLayout android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layoutDirection="ltr"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        tools:ignore="RtlHardcoded" >
+
+            <LinearLayout android:id="@+id/current_time_wrapper"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:layout_alignParentStart="true"
+                          android:orientation="horizontal"
+                          android:focusable="false" >
+                <TextView
+                    android:id="@+id/current_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="?attr/playbackControlsTimeStyle" />
+                <TextView
+                    android:id="@+id/separate_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lb_playback_time_separator"
+                    android:layout_marginStart="6dp"
+                    style="?attr/playbackControlsTimeStyle" />
+                <TextView
+                    android:id="@+id/total_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    style="?attr/playbackControlsTimeStyle" />
+            </LinearLayout>
+
+            <RelativeLayout android:id="@+id/time_info"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:focusable="false" >
+                <TextView
+                    android:id="@+id/ending_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    style="?attr/playbackControlsTimeStyle" />
+            </RelativeLayout>
+
+            <LinearLayout android:id="@+id/additional_info"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:layout_centerHorizontal="true"
+                          android:orientation="horizontal"
+                          android:alpha="0.7"
+                          android:focusable="false" >
+                <TextView
+                    android:id="@+id/quality_info"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="?attr/playbackControlsTimeStyle" />
+                <com.liskovsoft.smartyoutubetv2.tv.ui.widgets.time.DateTimeView
+                    android:id="@+id/date_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    style="?attr/playbackControlsTimeStyle" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <!-- The main buttons (play, previous, next…) -->
+        <LinearLayout android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="14dp"
+                      android:layoutDirection="ltr"
+                      android:orientation="horizontal"
+                      tools:ignore="RtlHardcoded" >
+            <FrameLayout
+                android:id="@+id/controls_dock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+            <!-- The focused button's name (instead of a tooltip over the next row) -->
+            <TextView
+                android:id="@+id/glass_focused_label"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:gravity="end"
+                android:singleLine="true"
+                android:ellipsize="end"
+                style="?attr/playbackControlsTimeStyle" />
+        </LinearLayout>
+
+        <!-- The others (quality, likes, subtitles…), smaller -->
+        <LinearLayout android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="2dp"
+                      android:layoutDirection="ltr"
+                      android:orientation="horizontal"
+                      tools:ignore="RtlHardcoded" >
+            <FrameLayout
+                android:id="@+id/secondary_controls_dock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+    </com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks.PlaybackTransportRowView>
+</LinearLayout>

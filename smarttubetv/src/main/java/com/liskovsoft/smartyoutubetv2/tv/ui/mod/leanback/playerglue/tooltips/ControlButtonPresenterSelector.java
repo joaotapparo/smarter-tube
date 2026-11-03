@@ -13,6 +13,8 @@
  */
 package com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tooltips;
 
+import com.liskovsoft.smartyoutubetv2.tv.util.GlassTheme;
+
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -86,6 +88,7 @@ public class ControlButtonPresenterSelector extends PresenterSelector {
     public static class ControlButtonPresenter extends Presenter {
         private int mLayoutResourceId;
         private boolean tooltipsEnabled;
+        private boolean mIsGlass;
 
         ControlButtonPresenter(int layoutResourceId) {
             mLayoutResourceId = layoutResourceId;
@@ -95,7 +98,13 @@ public class ControlButtonPresenterSelector extends PresenterSelector {
         public ViewHolder onCreateViewHolder(ViewGroup parent) {
             View v = LayoutInflater.from(parent.getContext())
                     .inflate(mLayoutResourceId, parent, false);
-            return new ActionViewHolder(v);
+            ActionViewHolder vh = new ActionViewHolder(v);
+            mIsGlass = GlassTheme.isOn(parent.getContext());
+            if (mIsGlass) {
+                GlassTheme.styleControlButton(vh.mFocusableView, vh.mIcon,
+                        mLayoutResourceId == R.layout.lb_control_button_primary);
+            }
+            return vh;
         }
 
         // Used inside: com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks.ControlBarPresenter.ViewHolder.bindControlToAction()
@@ -127,7 +136,8 @@ public class ControlButtonPresenterSelector extends PresenterSelector {
                         AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED);
 
                 // MOD: enable control tooltips
-                if (tooltipsEnabled) {
+                // Glass shows the name beside the buttons instead (glass_focused_label)
+                if (tooltipsEnabled && !mIsGlass) {
                     TooltipCompatHandler.setTooltipText(vh.mFocusableView, action.getLabel1());
                 }
             }

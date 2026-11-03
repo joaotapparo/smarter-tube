@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="glass_control_button_size">56dp</dimen>
+    <dimen name="glass_control_button_secondary_size">44dp</dimen>
+    <dimen name="glass_player_bar_height">5dp</dimen>
+    <dimen name="glass_player_bar_active_height">9dp</dimen>
+    <dimen name="glass_player_scrim_top">160dp</dimen>
+    <item type="id" name="glass_focus_listener" />
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Glass player, the second row: just the icon until focused, then a solid white circle. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:enterFadeDuration="120"
+    android:exitFadeDuration="120">
+    <item android:state_focused="true">
+        <shape android:shape="oval">
+            <solid android:color="#F2FFFFFF" />
+            <size android:width="@dimen/glass_control_button_secondary_size" android:height="@dimen/glass_control_button_secondary_size" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#00FFFFFF" />
+            <size android:width="@dimen/glass_control_button_secondary_size" android:height="@dimen/glass_control_button_secondary_size" />
+        </shape>
+    </item>
+</selector>

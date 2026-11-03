@@ -17,6 +17,8 @@ import com.bumptech.glide.request.transition.Transition;
 import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 import com.liskovsoft.smartyoutubetv2.tv.R;
+import com.liskovsoft.smartyoutubetv2.tv.util.GlassBackdrop;
+import com.liskovsoft.smartyoutubetv2.tv.util.GlassTheme;
 import com.liskovsoft.smartyoutubetv2.tv.util.ViewUtil;
 
 public class UriBackgroundManager {
@@ -30,10 +32,14 @@ public class UriBackgroundManager {
     private final Activity mActivity;
     private final Handler mHandler;
     private int mBackgroundColor = -1;
+    private final boolean mIsGlass;
+    private String mGlassUrl;
+    private final Runnable mGlassTask = this::showGlassBackground;
 
     public UriBackgroundManager(Activity activity) {
         mActivity = activity;
         mHandler = new Handler();
+        mIsGlass = GlassTheme.isOn(activity);
         prepareBackgroundManager();
         setDefaultBackground();
     }
@@ -60,11 +66,46 @@ public class UriBackgroundManager {
     }
 
     public void setBackgroundFrom(Video item) {
-        // Selectively change background picture
+        // Glass theme: the focused video's thumbnail, blurred, behind everything (not in the player)
+        if (!mIsGlass || item == null || mActivity.findViewById(R.id.video_surface) != null) {
+            return;
+        }
+        String url = item.cardImageUrl != null ? item.cardImageUrl : item.bgImageUrl;
+        if (url == null || url.equals(mGlassUrl)) {
+            return;
+        }
+        mGlassUrl = url;
+        // Wait until focus rests, so scrolling through a row doesn't load every thumbnail
+        mHandler.removeCallbacks(mGlassTask);
+        mHandler.postDelayed(mGlassTask, BACKGROUND_UPDATE_DELAY_MS);
+    }
+
+    private void showGlassBackground() {
+        final String url = mGlassUrl;
+        if (url == null || mBackgroundManager == null || mActivity.isDestroyed()) {
+            return;
+        }
+        Glide.with(mActivity)
+                .asBitmap()
+                .load(url)
+                .override(160, 90)
+                .transform(new GlassBackdrop())
+                .into(new SimpleTarget<Bitmap>() {
+                    @Override
+                    public void onResourceReady(@NonNull Bitmap resource, Transition<? super Bitmap> transition) {
+                        // Only the latest focus counts; BackgroundManager cross-fades to it
+                        if (url.equals(mGlassUrl) && mBackgroundManager != null) {
+                            // A copy: Glide may reuse its bitmap once the request is cleared
+                            mBackgroundManager.setBitmap(resource.copy(Bitmap.Config.ARGB_8888, false));
+                        }
+                    }
+                });
     }
 
     public void onStart() {
-        if (mBackgroundURI != null) {
+        if (mIsGlass && mGlassUrl != null) {
+            showGlassBackground();
+        } else if (mBackgroundURI != null) {
             showBackground(mBackgroundURI.toString());
         } else if (mBackgroundColor != -1) {
             setBackgroundColor(mBackgroundColor);
@@ -79,6 +120,7 @@ public class UriBackgroundManager {
 
     public void onDestroy() {
         mHandler.removeCallbacks(mBackgroundTask);
+        mHandler.removeCallbacks(mGlassTask);
         mBackgroundManager = null;
     }
 

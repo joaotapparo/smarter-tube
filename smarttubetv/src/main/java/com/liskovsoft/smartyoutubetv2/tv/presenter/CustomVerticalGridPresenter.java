@@ -4,6 +4,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.leanback.widget.VerticalGridPresenter;
+import com.liskovsoft.smartyoutubetv2.tv.util.GlassTheme;
 import com.liskovsoft.smartyoutubetv2.tv.util.ViewUtil;
 
 public class CustomVerticalGridPresenter extends VerticalGridPresenter {
@@ -26,6 +27,11 @@ public class CustomVerticalGridPresenter extends VerticalGridPresenter {
      */
     @Override
     protected ViewHolder createGridViewHolder(ViewGroup parent) {
+        if (GlassTheme.isOn(parent.getContext())) {
+            // Glass: the card's image has its own rounded corners and shadow (see GlassTheme)
+            setShadowEnabled(false);
+            enableChildRoundedCorners(false);
+        }
         if (mLayoutResId > 0 && mRootResId > 0) {
             View root = LayoutInflater.from(parent.getContext()).inflate(
                     mLayoutResId, parent, false);

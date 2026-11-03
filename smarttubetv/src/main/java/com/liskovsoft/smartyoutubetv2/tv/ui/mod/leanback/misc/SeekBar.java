@@ -217,6 +217,12 @@ public final class SeekBar extends View {
     /**
      * Set color for progress.
      */
+    /** SmarterTube: the color of the unplayed track. */
+    public void setTrackColor(int color) {
+        mBackgroundPaint.setColor(color);
+        invalidate();
+    }
+
     public void setProgressColor(int color) {
         mProgressPaint.setColor(color);
     }

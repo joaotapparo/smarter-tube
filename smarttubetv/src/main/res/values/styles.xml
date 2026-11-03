@@ -7,6 +7,11 @@
     <attr name="cardSelectedBackground" format="reference"/>
     <attr name="cardProgressStyle" format="reference"/>
     <attr name="appLogo" format="reference"/>
+    <!-- SmarterTube: Glass theme -->
+    <attr name="isGlassTheme" format="boolean"/>
+    <attr name="cardSelectedTextColor" format="reference"/>
+    <attr name="headerItemBackground" format="reference"/>
+    <attr name="headerItemPadding" format="dimension"/>
 
     <!-- Increase spacing between items in GridView -->
     <style name="GridViewStyle" parent="Widget.Leanback.GridItems.VerticalGridView">
@@ -32,6 +37,7 @@
         <item name="shelfBackground">@color/shelf_background_dark</item>
         <item name="cardDefaultBackground">@color/card_default_background_dark</item>
         <item name="cardSelectedBackground">@color/card_selected_background_white</item>
+        <item name="cardSelectedTextColor">@color/card_selected_text_grey</item>
         <item name="cardProgressStyle">?android:attr/progressBarStyleHorizontal</item>
         <item name="android:colorAccent" tools:targetApi="21">@color/fastlane_background</item>
         <item name="itemsVerticalGridStyle">@style/GridViewStyle</item>
@@ -55,6 +61,9 @@
         <item name="cardSelectedBackground">@color/card_selected_background_white</item>
         <item name="cardProgressStyle">?android:attr/progressBarStyleHorizontal</item>
         <item name="appLogo">@mipmap/app_logo</item>
+        <item name="cardSelectedTextColor">@color/card_selected_text_grey</item>
+        <item name="headerItemBackground">@null</item>
+        <item name="headerItemPadding">0dp</item>
         <item name="android:colorAccent" tools:targetApi="21">@color/fastlane_background</item>
         <item name="itemsVerticalGridStyle">@style/GridViewStyle</item>
         <item name="rowHorizontalGridStyle">@style/RowViewStyle</item>
@@ -248,4 +257,72 @@
         <item name="cardSelectedBackground">@color/card_selected_background_white_grey</item>
     </style>
     <!--  End Color scheme: Dark Blue (OLED)  -->
+
+    <!-- Color scheme: Glass (SmarterTube). Apple TV style: the focused video's thumbnail, blurred, as the
+         background; a translucent side menu with glass pills; rounded cards that lift with a shadow. -->
+    <style name="App.Theme.Glass.Player" parent="App.Theme.Leanback.Player">
+        <item name="isGlassTheme">true</item>
+        <!-- White progress on a translucent track, like tvOS -->
+        <item name="playbackProgressPrimaryColor">@color/glass_text</item>
+        <item name="playbackProgressSecondaryColor">@color/glass_progress_buffered</item>
+        <item name="detailsDescriptionTitleStyle">@style/Glass.PlayerTitle</item>
+        <item name="detailsDescriptionSubtitleStyle">@style/Glass.PlayerSubtitle</item>
+        <item name="detailsDescriptionBodyStyle">@style/Glass.PlayerBody</item>
+        <item name="playbackControlsTimeStyle">@style/Glass.PlayerTime</item>
+        <item name="playbackControlsIconHighlightColor">@color/glass_accent</item>
+        <item name="cardDefaultBackground">@color/glass_card</item>
+        <item name="cardSelectedBackground">@color/glass_card</item>
+        <item name="cardSelectedTextColor">@color/glass_text</item>
+        <item name="android:colorAccent" tools:targetApi="21">@color/glass_accent</item>
+    </style>
+    <style name="App.Theme.Glass.Browse" parent="App.Theme.Leanback.Browse">
+        <item name="isGlassTheme">true</item>
+        <item name="android:windowBackground">@drawable/glass_background</item>
+        <item name="shelfBackground">@drawable/glass_background</item>
+        <item name="brandColor">@color/glass_sidebar</item>
+        <item name="brandAccentColor">@color/glass_accent</item>
+        <item name="cardDefaultBackground">@color/glass_card</item>
+        <item name="cardSelectedBackground">@color/glass_card</item>
+        <item name="cardSelectedTextColor">@color/glass_text</item>
+        <item name="headerItemBackground">@drawable/glass_header_item</item>
+        <item name="headerItemPadding">10dp</item>
+        <item name="android:colorAccent" tools:targetApi="21">@color/glass_accent</item>
+    </style>
+    <style name="App.Theme.Glass.Preferences" parent="App.Theme.Leanback.Preferences">
+        <item name="android:colorAccent" tools:targetApi="21">@color/glass_accent</item>
+        <item name="android:colorPrimary" tools:targetApi="21">@color/glass_accent_dark</item>
+    </style>
+    <!-- Glass player text: medium weight, white title, softer details -->
+    <style name="Glass.PlayerTitle" parent="Widget.Leanback.DetailsDescriptionTitleStyle">
+        <item name="android:textAppearance">@style/Glass.PlayerTitle.Text</item>
+    </style>
+    <style name="Glass.PlayerTitle.Text" parent="TextAppearance.Leanback.DetailsDescriptionTitle">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">@color/glass_text</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="Glass.PlayerSubtitle" parent="Widget.Leanback.DetailsDescriptionSubtitleStyle">
+        <item name="android:textAppearance">@style/Glass.PlayerSubtitle.Text</item>
+    </style>
+    <style name="Glass.PlayerSubtitle.Text" parent="TextAppearance.Leanback.DetailsDescriptionSubtitle">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/glass_text_secondary</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <style name="Glass.PlayerBody" parent="Widget.Leanback.DetailsDescriptionBodyStyle">
+        <item name="android:textAppearance">@style/Glass.PlayerBody.Text</item>
+    </style>
+    <style name="Glass.PlayerBody.Text" parent="TextAppearance.Leanback.DetailsDescriptionBody">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/glass_text_tertiary</item>
+    </style>
+    <style name="Glass.PlayerTime" parent="Widget.Leanback.PlaybackControlsTimeStyle">
+        <item name="android:textAppearance">@style/Glass.PlayerTime.Text</item>
+    </style>
+    <style name="Glass.PlayerTime.Text" parent="TextAppearance.Leanback.PlaybackControlsTime">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/glass_text_secondary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <!-- End Color scheme: Glass -->
 </resources>

@@ -27,6 +27,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.presenter.base.LongClickPresenter;
 import com.liskovsoft.smartyoutubetv2.tv.ui.browse.video.GridFragmentHelper;
 import com.liskovsoft.smartyoutubetv2.tv.ui.widgets.complexcardview.ComplexImageCardView;
+import com.liskovsoft.smartyoutubetv2.tv.util.GlassTheme;
 import com.liskovsoft.smartyoutubetv2.tv.util.ViewUtil;
 
 /*
@@ -43,6 +44,7 @@ public class VideoCardPresenter extends LongClickPresenter {
     private int mThumbQuality;
     private int mWidth;
     private int mHeight;
+    private boolean mIsGlass;
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup parent) {
@@ -54,8 +56,8 @@ public class VideoCardPresenter extends LongClickPresenter {
                 ContextCompat.getColor(context, R.color.card_default_text);
         mSelectedBackgroundColor =
                 ContextCompat.getColor(context, Helpers.getThemeAttr(context, R.attr.cardSelectedBackground));
-        mSelectedTextColor =
-                ContextCompat.getColor(context, R.color.card_selected_text_grey);
+        mSelectedTextColor = GlassTheme.selectedTextColor(context);
+        mIsGlass = GlassTheme.isOn(context);
 
         mCardPreviewType = getCardPreviewType(context);
         mThumbQuality = getThumbQuality(context);
@@ -71,6 +73,9 @@ public class VideoCardPresenter extends LongClickPresenter {
             @Override
             public void setSelected(boolean selected) {
                 updateCardBackgroundColor(this, selected);
+                if (mIsGlass) {
+                    GlassTheme.setLifted(findViewById(R.id.main_image_wrapper), selected);
+                }
                 super.setSelected(selected);
             }
         };
@@ -89,6 +94,9 @@ public class VideoCardPresenter extends LongClickPresenter {
         //    cardView.setForeground(ContextCompat.getDrawable(context, R.drawable.lb_card_outline));
         //}
         updateCardBackgroundColor(cardView, false);
+        if (mIsGlass) {
+            GlassTheme.styleCard(cardView, cardView.findViewById(R.id.main_image_wrapper));
+        }
         return new ViewHolder(cardView);
     }
 
@@ -182,6 +190,15 @@ public class VideoCardPresenter extends LongClickPresenter {
         // Remove references to images so that the garbage collector can free up memory.
         cardView.setBadgeImage(null);
         cardView.setMainImage(null);
+
+        if (mIsGlass) {
+            // A recycled card must not come back lifted
+            View image = cardView.findViewById(R.id.main_image_wrapper);
+            if (image != null) {
+                image.animate().cancel();
+                image.setTranslationZ(0);
+            }
+        }
 
         // Cleanup Glide resources. https://chatgpt.com/share/682120c5-e428-8010-b848-371b2dec0cd5
         Glide.with(cardView.getContext().getApplicationContext()).clear(cardView.getMainImageView());

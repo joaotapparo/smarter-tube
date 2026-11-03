@@ -1,5 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.tv.presenter.vineyard;
 
+import com.liskovsoft.smartyoutubetv2.tv.util.GlassTheme;
+
 import android.os.Build.VERSION;
 import android.view.ViewGroup;
 
@@ -27,7 +29,7 @@ public class TagPresenter extends LongClickPresenter {
         sSelectedBackgroundColor =
                 ContextCompat.getColor(parent.getContext(), R.color.card_selected_background_white);
         sSelectedTextColor =
-                ContextCompat.getColor(parent.getContext(), R.color.card_selected_text_grey);
+                GlassTheme.selectedTextColor(parent.getContext());
 
         TagCardView cardView = new TagCardView(parent.getContext()) {
             @Override

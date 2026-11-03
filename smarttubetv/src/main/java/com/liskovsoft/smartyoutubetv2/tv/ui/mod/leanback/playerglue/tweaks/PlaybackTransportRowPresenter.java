@@ -15,6 +15,10 @@
  */
 package com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tweaks;
 
+import androidx.core.content.ContextCompat;
+
+import com.liskovsoft.smartyoutubetv2.tv.util.GlassTheme;
+
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -1037,8 +1041,11 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
 
     @Override
     protected RowPresenter.ViewHolder createRowViewHolder(ViewGroup parent) {
-        View v = LayoutInflater.from(parent.getContext()).inflate(
-                com.liskovsoft.smartyoutubetv2.tv.R.layout.lb_playback_transport_controls_row, parent, false);
+        // SmarterTube: the Glass theme has its own layout (same ids, Apple TV order)
+        boolean glass = GlassTheme.isOn(parent.getContext());
+        View v = LayoutInflater.from(parent.getContext()).inflate(glass
+                ? com.liskovsoft.smartyoutubetv2.tv.R.layout.glass_playback_transport_controls_row
+                : com.liskovsoft.smartyoutubetv2.tv.R.layout.lb_playback_transport_controls_row, parent, false);
         ViewHolder vh = new ViewHolder(v, mDescriptionPresenter);
         initRow(vh);
         return vh;
@@ -1052,6 +1059,12 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
         vh.mProgressBar.setSecondaryProgressColor(mSecondaryProgressColorSet
                 ? mSecondaryProgressColor
                 : getDefaultSecondaryProgressColor(vh.mControlsDock.getContext()));
+        if (GlassTheme.isOn(vh.view.getContext())) {
+            Context context = vh.view.getContext();
+            vh.mProgressBar.setTrackColor(ContextCompat.getColor(context, com.liskovsoft.smartyoutubetv2.tv.R.color.glass_progress_track));
+            vh.mProgressBar.setBarHeight(context.getResources().getDimensionPixelSize(com.liskovsoft.smartyoutubetv2.tv.R.dimen.glass_player_bar_height));
+            vh.mProgressBar.setActiveBarHeight(context.getResources().getDimensionPixelSize(com.liskovsoft.smartyoutubetv2.tv.R.dimen.glass_player_bar_active_height));
+        }
         vh.mControlsDock.addView(vh.mControlsVh.view);
 
         vh.mSecondaryControlsVh = (ControlBarPresenter.ViewHolder) mSecondaryControlsPresenter

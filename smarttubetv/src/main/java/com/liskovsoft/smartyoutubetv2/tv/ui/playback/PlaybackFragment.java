@@ -1,5 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.tv.ui.playback;
 
+import com.liskovsoft.smartyoutubetv2.tv.util.GlassTheme;
+
 import android.media.session.PlaybackState;
 import android.os.Build.VERSION;
 import android.os.Bundle;
@@ -138,6 +140,10 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
         mVideoGroupAdapters = new HashMap<>();
         mBackgroundManager = getLeanbackActivity().getBackgroundManager();
         mBackgroundManager.setBackgroundColor(ContextCompat.getColor(getContext(), R.color.player_background));
+        if (GlassTheme.isOn(getContext())) {
+            // Glass: the controls bring their own gradient at the bottom, so the video stays bright above them
+            setBackgroundType(BG_LIGHT);
+        }
         mPlayerInitializer = new ExoPlayerInitializer(getContext());
 
         mPlaybackPresenter = PlaybackPresenter.instance(getContext());

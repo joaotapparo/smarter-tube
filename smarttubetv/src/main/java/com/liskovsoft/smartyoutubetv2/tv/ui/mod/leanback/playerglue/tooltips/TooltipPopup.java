@@ -16,6 +16,8 @@
 
 package com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.playerglue.tooltips;
 
+import com.liskovsoft.smartyoutubetv2.tv.util.GlassTheme;
+
 import android.app.Activity;
 import android.content.Context;
 import android.content.ContextWrapper;
@@ -60,6 +62,10 @@ class TooltipPopup {
 
         mContentView = LayoutInflater.from(mContext).inflate(R.layout.abc_tooltip, null);
         mMessageView = (TextView) mContentView.findViewById(R.id.message);
+        if (GlassTheme.isOn(context)) {
+            mMessageView.setBackgroundResource(com.liskovsoft.smartyoutubetv2.tv.R.drawable.glass_tooltip);
+            mMessageView.setTextColor(0xFFFFFFFF);
+        }
 
         mLayoutParams.setTitle(getClass().getSimpleName());
         mLayoutParams.packageName = mContext.getPackageName();
