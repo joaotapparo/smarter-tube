@@ -49,6 +49,8 @@ public class AppUpdatePresenter extends BasePresenter<Void> implements AppUpdate
     }
 
     public void start(boolean forceCheck) {
+        // Fork: no self-updates; updates are built and installed by hand.
+        if (true) return;
         mIsForceCheck = forceCheck;
 
         if (forceCheck) {

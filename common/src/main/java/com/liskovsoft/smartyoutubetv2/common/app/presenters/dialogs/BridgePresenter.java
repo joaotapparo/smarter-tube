@@ -76,6 +76,8 @@ abstract class BridgePresenter extends BasePresenter<Void> implements MotherActi
     }
 
     public void runBridgeInstaller(boolean force) {
+        // Fork: never download and install the upstream bridge APK.
+        if (true) { onFinish(); return; }
         mForceInstall = force;
 
         if (!checkLauncher()) {
