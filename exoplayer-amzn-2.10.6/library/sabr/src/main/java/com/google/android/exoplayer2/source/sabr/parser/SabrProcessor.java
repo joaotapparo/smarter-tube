@@ -54,6 +54,7 @@ public class SabrProcessor {
     private static final String TAG = SabrProcessor.class.getSimpleName();
     private static final int NO_VALUE = -1;
     private static final long LIVE_START_OFFSET_MS = 10_000;
+    private static final int ATTESTATION_PENDING_MAX_COUNT = 10;
     private final String videoPlaybackUstreamerConfig;
     private final ClientInfo clientInfo;
     private FormatSelector formatSelector;
@@ -67,6 +68,7 @@ public class SabrProcessor {
     private final Map<Long, Segment> partialSegments;
     private final Map<String, SelectedFormat> selectedFormats;
     private Status streamProtectionStatus;
+    private int mAttestationPendingCount;
     private boolean isLive;
     private LiveMetadata liveMetadata;
     private long totalDurationMs;
@@ -434,10 +436,13 @@ public class SabrProcessor {
         PoTokenStatus resultStatus = null;
 
         if (status == Status.OK) {
+            mAttestationPendingCount = 0;
             resultStatus = poToken != null ? PoTokenStatus.OK : PoTokenStatus.NOT_REQUIRED;
         } else if (status == Status.ATTESTATION_PENDING) {
+            mAttestationPendingCount++;
             resultStatus = poToken != null ? PoTokenStatus.PENDING : PoTokenStatus.PENDING_MISSING;
         } else if (status == Status.ATTESTATION_REQUIRED) {
+            mAttestationPendingCount = 0;
             resultStatus = poToken != null ? PoTokenStatus.INVALID : PoTokenStatus.MISSING;
         } else {
             Log.w(TAG, "Received an unknown StreamProtectionStatus: %s", streamProtectionStatus);
@@ -450,6 +455,15 @@ public class SabrProcessor {
         }
 
         return result;
+    }
+
+    /**
+     * The server keeps replying ATTESTATION_PENDING (with a short backoff) and won't trust
+     * the poToken no matter how long we wait. Waiting longer only stalls the player:<br/>
+     * better to surface an error, so the recovery machinery switches the playback client.
+     */
+    public boolean isAttestationPendingStuck() {
+        return mAttestationPendingCount >= ATTESTATION_PENDING_MAX_COUNT;
     }
 
     public ProcessFormatInitializationMetadataResult processFormatInitializationMetadata(FormatInitializationMetadata formatInitMetadata) {

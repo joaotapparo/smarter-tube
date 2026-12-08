@@ -210,6 +210,16 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
             return false;
         }
 
+        if (backoffError.isAttestationPending) {
+            // Waiting longer won't help: the server isn't going to accept the poToken of this client
+            // (re-minting doesn't help either). Only switching the client fixes the stall.
+            MessageHelpers.showLongMessage(getContext(), "Fixing stalled client...");
+            YouTubeServiceManager.instance().switchNextClientNow();
+            mVideoLoaderController.reloadVideo();
+
+            return true;
+        }
+
         if (!Helpers.equals(video.videoId, mSabrErrorFixVideoId)) {
             mSabrErrorFixVideoId = video.videoId;
             mSabrErrorFixAttempts = 0;

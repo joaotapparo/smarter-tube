@@ -191,9 +191,10 @@ public final class SabrExtractorInput implements ExtractorInput {
                 // re-requesting immediately - otherwise we burn exactly the waiting period the server asked for.
                 int backoffMs = sabrStream.getBackoffTimeMs();
 
-                if (backoffMs > MIN_SWALLOW_BACKOFF_MS) {
-                    // Server backoff is too long: reload the format rather than wait.
-                    throwBackoffRequested(backoffMs);
+                if (backoffMs > MIN_SWALLOW_BACKOFF_MS || sabrStream.isAttestationPendingStuck()) {
+                    // Server backoff is too long or the poToken attestation is stuck:
+                    // reload the format rather than wait.
+                    throwBackoffRequested(backoffMs, sabrStream.isAttestationPendingStuck());
                 } else if (backoffMs > 0) {
                     Thread.sleep(backoffMs);
                 } else if (!receivedData && sabrStream.isLive()) {
@@ -363,7 +364,7 @@ public final class SabrExtractorInput implements ExtractorInput {
         throw new SabrReloadPlayerError(sabrPart.reloadPlaybackToken);
     }
 
-    private static void throwBackoffRequested(int backoffMs) {
-        throw new SabrBackoffError(backoffMs);
+    private static void throwBackoffRequested(int backoffMs, boolean isAttestationPending) {
+        throw new SabrBackoffError(backoffMs, isAttestationPending);
     }
 }
